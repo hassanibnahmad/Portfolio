@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hassan Ibnahmad | Web Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.3.2/swiper-bundle.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.3.2/swiper-bundle.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <style id="app-style">
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --dark-bg: #111827;
+        --dark-card: #1f2937;
+        --dark-text: #f3f4f6;
+        --light-bg: #ffffff;
+        --light-card: #f9fafb;
+        --light-text: #1f2937;
+        --transition: all 0.3s ease;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+        transition: var(--transition);
+        scroll-behavior: smooth;
+      }
+
+      body.dark-mode {
+        background-color: var(--dark-bg);
+        color: var(--dark-text);
+      }
+
+      .section {
+        min-height: 100vh;
+        padding: 5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-bg {
+        background-image: linear-gradient(
+          to right,
+          rgba(79, 70, 229, 0.1),
+          rgba(99, 102, 241, 0.05)
+        );
+      }
+
+      .dark-mode .hero-bg {
+        background-image: linear-gradient(
+          to right,
+          rgba(79, 70, 229, 0.2),
+          rgba(59, 130, 246, 0.1)
+        );
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        color: white;
+        transition: var(--transition);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5);
+      }
+
+      .btn-outline {
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        transition: var(--transition);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      .dark-mode .btn-outline {
+        border-color: var(--primary-light);
+        color: var(--primary-light);
+      }
+
+      .dark-mode .btn-outline:hover {
+        background-color: var(--primary-light);
+        color: white;
+      }
+
+      .card {
+        background-color: var(--light-card);
+        transition: var(--transition);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      .dark-mode .card {
+        background-color: var(--dark-card);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      .dark-mode .card:hover {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
+      }
+
+      .progress-bar {
+        height: 8px;
+        background-color: #e5e7eb;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .dark-mode .progress-bar {
+        background-color: #374151;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background-color: var(--primary);
+        border-radius: 4px;
+        transition: width 1s ease-in-out;
+      }
+
+      .nav-link {
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: var(--primary);
+        transition: var(--transition);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .social-icon {
+        transition: var(--transition);
+      }
+
+      .social-icon:hover {
+        transform: translateY(-3px);
+        color: var(--primary);
+      }
+
+      /* Projects slider */
+      .swiper {
+        width: 100%;
+        padding-bottom: 3rem;
+      }
+
+      .swiper-slide {
+        height: auto;
+      }
+
+      .swiper-button-next,
+      .swiper-button-prev {
+        color: var(--primary);
+        transform: scale(0.7);
+      }
+
+      .swiper-pagination-bullet-active {
+        background-color: var(--primary);
+      }
+
+      /* Form styling */
+      .form-input {
+        transition: var(--transition);
+        border: 1px solid #e5e7eb;
+        background-color: #f9fafb;
+      }
+
+      .dark-mode .form-input {
+        border-color: #374151;
+        background-color: #1f2937;
+        color: #f3f4f6;
+      }
+
+      .form-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+      }
+
+      /* Animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      .fade-in.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .mobile-nav {
+        display: none;
+      }
+
+      /* Mobile version styles */
+      @media (max-width: 768px) {
+        .mobile-nav {
+          position: fixed;
+          top: 0;
+          left: -100%;
+          width: 75%;
+          height: 100vh;
+          background-color: white;
+          z-index: 999;
+          transition: var(--transition);
+          box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+          display: block; /* show only on mobile */
+        }
+
+        .dark-mode .mobile-nav {
+          background-color: var(--dark-bg);
+          box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-nav.active {
+          left: 0;
+        }
+
+        .nav-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0, 0, 0, 0.5);
+          z-index: 998;
+          display: none;
+        }
+
+        .nav-overlay.active {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-gray-800">
+    <!-- Header -->
+    <header
+      class="fixed w-full top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-gray-900/80 transition-all duration-300"
+    >
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center">
+            <a
+              href="javascript:void(0)"
+              class="text-2xl font-bold text-indigo-600 dark:text-indigo-400"
+            >
+              Ibnahmad<span class="text-gray-800 dark:text-white">.dev</span>
+            </a>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex space-x-8 items-center">
+            <a
+              href="#home"
+              class="nav-link text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 active"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="nav-link text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+              >About</a
+            >
+            <a
+              href="#projects"
+              class="nav-link text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+              >Projects</a
+            >
+            <a
+              href="#contact"
+              class="nav-link text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+              >Contact</a
+            >
+            <button
+              id="darkModeToggle"
+              class="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+            >
+              <!-- <i class="fas fa-moon dark:hidden"></i>
+              <i class="fas fa-sun hidden dark:block text-yellow-300"></i> -->
+            </button>
+          </nav>
+
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden flex items-center">
+            <button
+              id="darkModeToggleMobile"
+              class="w-10 h-10 mr-2 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            >
+              <i class="fas fa-moon dark:hidden"></i>
+              <i class="fas fa-sun hidden dark:block text-yellow-300"></i>
+            </button>
+            <button
+              id="mobileMenuButton"
+              class="text-gray-700 dark:text-gray-300 focus:outline-none"
+            >
+              <i class="fas fa-bars text-2xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobileNav" class="mobile-nav py-8 px-6">
+        <div class="flex justify-end mb-8">
+          <button
+            id="closeMenu"
+            class="text-gray-700 dark:text-gray-300 focus:outline-none"
+          >
+            <i class="fas fa-times text-2xl"></i>
+          </button>
+        </div>
+        <nav class="flex flex-col space-y-6">
+          <a
+            href="#home"
+            class="text-lg font-medium text-gray-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="text-lg font-medium text-gray-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
+            >About</a
+          >
+          <a
+            href="#projects"
+            class="text-lg font-medium text-gray-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
+            >Projects</a
+          >
+          <a
+            href="#contact"
+            class="text-lg font-medium text-gray-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
+            >Contact</a
+          >
+        </nav>
+      </div>
+      <div id="navOverlay" class="nav-overlay"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="section hero-bg flex items-center min-h-screen pt-20"
+    >
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in">
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight"
+            >
+              Hi, I'm
+              <span class="text-indigo-600 dark:text-indigo-400"
+                >Hassan Ibnahmad</span
+              >
+            </h1>
+            <p
+              class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8"
+            >
+              Building beautiful, functional web experiences with modern
+              technologies.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a
+                href="#projects"
+                class="btn-primary px-8 py-4 rounded-lg font-medium text-lg flex items-center"
+              >
+                View My Work <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+              <a
+                href="#contact"
+                class="btn-outline px-8 py-4 rounded-lg font-medium text-lg"
+              >
+                Get In Touch
+              </a>
+            </div>
+            <div class="mt-12 flex space-x-6">
+              <a
+                href="https://github.com/hassanibnahmad"
+                class="social-icon text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+                aria-label="GitHub"
+              >
+                <i class="fab fa-github text-2xl"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/hassan-ibnahmad/"
+                class="social-icon text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+                aria-label="LinkedIn"
+              >
+                <i class="fab fa-linkedin text-2xl"></i>
+              </a>
+            </div>
+          </div>
+          <div class="hidden lg:flex justify-center items-center fade-in">
+            <img
+              src="https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_960_720.jpg"
+              alt="Coding Illustration"
+              class="rounded-2xl shadow-2xl max-w-full transform hover:scale-105 transition-all duration-500"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-gray-50 dark:bg-gray-900">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-3xl md:text-4xl font-bold mb-2">About Me</h2>
+          <div class="w-24 h-1 bg-indigo-600 mx-auto mb-8"></div>
+          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            I craft digital experiences that blend creativity with technical
+            precision.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="flex justify-center fade-in">
+            <div class="relative">
+              <div
+                class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-indigo-600 dark:border-indigo-400 p-1"
+              >
+                <img
+                  src="./PHOTO D'IDENTITÉ.jpg"
+                  alt="Hassan Ibnahmad"
+                  class="rounded-full object-cover w-full h-full"
+                />
+              </div>
+              <div
+                class="absolute -bottom-6 -right-6 bg-white dark:bg-gray-800 rounded-full w-32 h-32 flex flex-col items-center justify-center shadow-lg border-4 border-indigo-600 dark:border-indigo-400"
+              >
+                <span class="text-sm text-gray-600 dark:text-gray-300"
+                  >Experience</span
+                >
+                <span
+                  class="text-3xl font-bold text-indigo-600 dark:text-indigo-400"
+                  >3+ yrs</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in">
+            <h3 class="text-2xl font-bold mb-4">
+              Web Developer & UX Enthusiast
+            </h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-6">
+              I'm Hassan, a passionate web developer with over 3 years of
+              experience creating modern, responsive web applications. I
+              specialize in front-end development with a focus on creating
+              intuitive user experiences that marry form and function.
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 mb-8">
+              My journey in web development began at Ibn Zohr University, where
+              I earned my degree in Computer Science. Since then, I've worked
+              with startups and established companies alike, helping them build
+              digital products that users love.
+            </p>
+
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-medium">Front-end Development</span>
+                  <span>95%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-medium">UI/UX Design</span>
+                  <span>85%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-medium">Back-end Development</span>
+                  <span>80%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 80%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-medium">Mobile App Development</span>
+                  <span>45%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 45%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-3">
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >HTML5</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >CSS3</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >JavaScript</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >React</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >Vue.js</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >Node.js</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >TailwindCSS</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >Figma</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >Php</span
+              >
+              <span
+                class="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
+                >CodeIgniter 4</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section bg-white dark:bg-gray-800">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-3xl md:text-4xl font-bold mb-2">My Projects</h2>
+          <div class="w-24 h-1 bg-indigo-600 mx-auto mb-8"></div>
+          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Here are some of my recent projects that showcase my skills and
+            expertise.
+          </p>
+        </div>
+
+        <div class="fade-in">
+          <!-- Swiper -->
+          <div class="swiper projectsSwiper">
+            <div class="swiper-wrapper">
+              <!-- Project 1 -->
+              <div class="swiper-slide p-2">
+                <div
+                  class="card rounded-xl overflow-hidden h-full flex flex-col"
+                >
+                  <img
+                    src="./dashboard.png"
+                    alt="Pharmacy Management"
+                    class="w-full h-48 object-cover"
+                  />
+                  <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-2">
+                      Pharmacy Management System
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+                      A web application to manage pharmacy stock, sales,
+                      purchases, and reports efficiently.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >CodeIgniter 4</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >TailwindCSS</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >MySQL</span
+                      >
+                    </div>
+                    <div class="flex space-x-3">
+                      <a
+                        href="javascript:void(0)"
+                        class="btn-primary flex-1 py-2 rounded-lg text-center"
+                        >Live Demo</a
+                      >
+                      <a
+                        href="https://github.com/hassanibnahmad?tab=repositories"
+                        class="btn-outline flex-1 py-2 rounded-lg text-center"
+                        >Source Code</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 2 -->
+              <div class="swiper-slide p-2">
+                <div
+                  class="card rounded-xl overflow-hidden h-full flex flex-col"
+                >
+                  <img
+                    src="./chat app.png"
+                    alt="Chat App"
+                    class="w-full h-48 object-cover"
+                  />
+                  <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-2">
+                      Real-Time Chat Application
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+                      A real-time messaging app enabling users to chat securely
+                      and instantly.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >React.js</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >TailwindCSS</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >PHP</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >MySQL</span
+                      >
+                    </div>
+                    <div class="flex space-x-3">
+                      <a
+                        href="javascript:void(0)"
+                        class="btn-primary flex-1 py-2 rounded-lg text-center"
+                        >Live Demo</a
+                      >
+                      <a
+                        href="https://github.com/hassanibnahmad?tab=repositories"
+                        class="btn-outline flex-1 py-2 rounded-lg text-center"
+                        >Source Code</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 3 -->
+              <div class="swiper-slide p-2">
+                <div
+                  class="card rounded-xl overflow-hidden h-full flex flex-col"
+                >
+                  <img
+                    src="./Capture d’écran 2025-08-25 173812.png"
+                    alt="Car Rental"
+                    class="w-full h-48 object-cover"
+                  />
+                  <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-2">Car Rental Platform</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+                      A front-end car rental web app with a responsive UI for
+                      booking vehicles.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >React.js</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >TailwindCSS</span
+                      >
+                    </div>
+                    <div class="flex space-x-3">
+                      <a
+                        href="javascript:void(0)"
+                        class="btn-primary flex-1 py-2 rounded-lg text-center"
+                        >Live Demo</a
+                      >
+                      <a
+                        href="https://github.com/hassanibnahmad?tab=repositories"
+                        class="btn-outline flex-1 py-2 rounded-lg text-center"
+                        >Source Code</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 4 -->
+              <div class="swiper-slide p-2">
+                <div
+                  class="card rounded-xl overflow-hidden h-full flex flex-col"
+                >
+                  <img
+                    src="./download.jpg"
+                    alt="Touristic Website"
+                    class="w-full h-48 object-cover"
+                  />
+                  <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-2">
+                      Magic Landscape Tours
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+                      A professional tour agency website featuring destinations
+                      and booking.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >React.js</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >TailwindCSS</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >PHP</span
+                      >
+                    </div>
+                    <div class="flex space-x-3">
+                      <a
+                        href="https://magiclandscapetours.com"
+                        class="btn-primary flex-1 py-2 rounded-lg text-center"
+                        target="_blank"
+                        >Live Demo</a
+                      >
+                      <a
+                        href="https://github.com/hassanibnahmad?tab=repositories"
+                        class="btn-outline flex-1 py-2 rounded-lg text-center"
+                        >Source Code</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 5 -->
+              <div class="swiper-slide p-2">
+                <div
+                  class="card rounded-xl overflow-hidden h-full flex flex-col"
+                >
+                  <img
+                    src="./4237068.jpg"
+                    alt="E-commerce Website"
+                    class="w-full h-48 object-cover"
+                  />
+                  <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-bold mb-2">E-commerce Website</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+                      A fully functional online store powered by WordPress and
+                      WooCommerce.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >WordPress</span
+                      >
+                      <span
+                        class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 dark:text-indigo-300 text-indigo-800 rounded-full text-xs"
+                        >WooCommerce</span
+                      >
+                    </div>
+                    <div class="flex space-x-3">
+                      <a
+                        href="javascript:void(0)"
+                        class="btn-primary flex-1 py-2 rounded-lg text-center"
+                        >Live Demo</a
+                      >
+                      <a
+                        href="https://github.com/hassanibnahmad?tab=repositories"
+                        class="btn-outline flex-1 py-2 rounded-lg text-center"
+                        >Source Code</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-gray-50 dark:bg-gray-900">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-3xl md:text-4xl font-bold mb-2">Get In Touch</h2>
+          <div class="w-24 h-1 bg-indigo-600 mx-auto mb-8"></div>
+          <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Have a project in mind or want to discuss a potential collaboration?
+            I'd love to hear from you!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div class="fade-in">
+            <div class="card rounded-xl p-8">
+              <h3 class="text-2xl font-bold mb-6">Send Me a Message</h3>
+
+              <form id="contactForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      for="name"
+                      class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                      >Name</label
+                    >
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      class="form-input w-full px-4 py-3 rounded-lg"
+                      required
+                    />
+                    <div class="error-message text-red-600 text-sm mt-1 hidden">
+                      Please enter your name
+                    </div>
+                  </div>
+                  <div>
+                    <label
+                      for="email"
+                      class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                      >Email</label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      class="form-input w-full px-4 py-3 rounded-lg"
+                      required
+                    />
+                    <div class="error-message text-red-600 text-sm mt-1 hidden">
+                      Please enter a valid email
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="subject"
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                    >Subject</label
+                  >
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    class="form-input w-full px-4 py-3 rounded-lg"
+                    required
+                  />
+                  <div class="error-message text-red-600 text-sm mt-1 hidden">
+                    Please enter a subject
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="message"
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                    >Message</label
+                  >
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
+                    class="form-input w-full px-4 py-3 rounded-lg"
+                    required
+                  ></textarea>
+                  <div class="error-message text-red-600 text-sm mt-1 hidden">
+                    Please enter your message
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn-primary w-full py-4 rounded-lg font-medium flex items-center justify-center"
+                >
+                  Send Message <i class="fas fa-paper-plane ml-2"></i>
+                </button>
+              </form>
+
+              <!-- Success Message (Hidden by default) -->
+              <div
+                id="successMessage"
+                class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mt-6"
+              >
+                <div class="flex items-center">
+                  <i class="fas fa-check-circle text-xl mr-2"></i>
+                  <div>
+                    <p class="font-medium">Message sent successfully!</p>
+                    <p class="text-sm">
+                      I'll get back to you as soon as possible.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Error Message (Hidden by default) -->
+              <div
+                id="errorMessage"
+                class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mt-6"
+              >
+                <div class="flex items-center">
+                  <i class="fas fa-exclamation-circle text-xl mr-2"></i>
+                  <div>
+                    <p class="font-medium">
+                      There was an error sending your message
+                    </p>
+                    <p class="text-sm">
+                      Please try again or contact me directly via email.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in">
+            <div class="mb-8">
+              <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+              <div class="space-y-6">
+                <div class="flex items-start">
+                  <div
+                    class="bg-indigo-100 dark:bg-indigo-900/50 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                  >
+                    <i
+                      class="fas fa-envelope text-indigo-600 dark:text-indigo-400"
+                    ></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-1">Email</h4>
+                    <p class="text-gray-600 dark:text-gray-300">
+                      hassanibnahmad6@gmail.com
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div
+                    class="bg-indigo-100 dark:bg-indigo-900/50 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                  >
+                    <i
+                      class="fas fa-phone-alt text-indigo-600 dark:text-indigo-400"
+                    ></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-1">Phone Number</h4>
+                    <p class="text-gray-600 dark:text-gray-300">
+                      +212 6 46 42 63 35
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div
+                    class="bg-indigo-100 dark:bg-indigo-900/50 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                  >
+                    <i
+                      class="fas fa-map-marker-alt text-indigo-600 dark:text-indigo-400"
+                    ></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-1">Location</h4>
+                    <p class="text-gray-600 dark:text-gray-300">
+                      Agadir, Morocco
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div
+                    class="bg-indigo-100 dark:bg-indigo-900/50 w-12 h-12 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                  >
+                    <i
+                      class="fas fa-calendar-alt text-indigo-600 dark:text-indigo-400"
+                    ></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium mb-1">Availability</h4>
+                    <p class="text-gray-600 dark:text-gray-300">
+                      Mon-Sun: 9AM-6PM (PST)
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card rounded-xl overflow-hidden">
+              <div class="p-6">
+                <h4 class="font-bold mb-4">Follow Me</h4>
+                <div class="flex space-x-4">
+                  <a
+                    href="https://github.com/hassanibnahmad"
+                    class="social-icon hover:text-indigo-600"
+                  >
+                    <i class="fab fa-github text-xl"></i>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/hassan-ibnahmad/"
+                    class="social-icon hover:text-indigo-600"
+                  >
+                    <i class="fab fa-linkedin text-xl"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="aspect-w-16 aspect-h-9">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d432494.1982166022!2d-9.811746756249995!3d30.428018349999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdb3b6e9daad1cc9%3A0xbcf8d0b78bf48474!2sAgadir%2080000!5e0!3m2!1sen!2sma!4v1693000000000!5m2!1sen!2sma"
+                  class="w-full h-64"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-6 md:mb-0">
+            <a href="#home" class="text-2xl font-bold text-indigo-400">
+              Ibnahmad<span class="text-white">.dev</span>
+            </a>
+            <p class="mt-2 text-gray-400">
+              Crafting digital experiences with code.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-6 mb-6 md:mb-0">
+            <a
+              href="#home"
+              class="text-gray-400 hover:text-white transition-colors"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="text-gray-400 hover:text-white transition-colors"
+              >About</a
+            >
+            <a
+              href="#projects"
+              class="text-gray-400 hover:text-white transition-colors"
+              >Projects</a
+            >
+            <a
+              href="#contact"
+              class="text-gray-400 hover:text-white transition-colors"
+              >Contact</a
+            >
+          </div>
+
+          <div>
+            <button
+              id="scrollToTop"
+              class="bg-indigo-600 hover:bg-indigo-700 w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+            >
+              <i class="fas fa-arrow-up"></i>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-gray-800 my-8" />
+
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">
+            &copy; 2025 Hassan Ibnahmad. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script id="app-script">
+      // Initialize Swiper
+      const projectsSwiper = new Swiper(".projectsSwiper", {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 1,
+            spaceBetween: 20,
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 30,
+          },
+          1024: {
+            slidesPerView: 3,
+            spaceBetween: 30,
+          },
+        },
+      });
+
+      // Dark Mode Toggle
+      function initDarkMode() {
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const darkModeToggleMobile = document.getElementById(
+          "darkModeToggleMobile"
+        );
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        let isDarkMode =
+          localStorage.getItem("darkMode") === "true" ||
+          (localStorage.getItem("darkMode") === null && prefersDark);
+
+        // Set initial state
+        if (isDarkMode) {
+          document.body.classList.add("dark-mode");
+        }
+
+        function toggleDarkMode() {
+          isDarkMode = !isDarkMode;
+          localStorage.setItem("darkMode", isDarkMode);
+          document.body.classList.toggle("dark-mode");
+
+          // Toggle icon visibility
+          document.querySelectorAll(".fa-moon").forEach((el) => {
+            el.classList.toggle("hidden", isDarkMode);
+          });
+          document.querySelectorAll(".fa-sun").forEach((el) => {
+            el.classList.toggle("hidden", !isDarkMode);
+          });
+        }
+        if (isDarkMode) {
+          document.body.classList.add("dark-mode");
+
+          document
+            .querySelectorAll(".fa-moon")
+            .forEach((el) => el.classList.add("hidden"));
+          document
+            .querySelectorAll(".fa-sun")
+            .forEach((el) => el.classList.remove("hidden"));
+        }
+
+        darkModeToggle.addEventListener("click", toggleDarkMode);
+        darkModeToggleMobile.addEventListener("click", toggleDarkMode);
+      }
+
+      // Mobile Menu
+      function initMobileMenu() {
+        const mobileMenuButton = document.getElementById("mobileMenuButton");
+        const closeMenu = document.getElementById("closeMenu");
+        const mobileNav = document.getElementById("mobileNav");
+        const navOverlay = document.getElementById("navOverlay");
+        const mobileNavLinks = document.querySelectorAll("#mobileNav a");
+
+        function openMenu() {
+          mobileNav.classList.add("active");
+          navOverlay.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeMenuFunc() {
+          mobileNav.classList.remove("active");
+          navOverlay.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+
+        mobileMenuButton.addEventListener("click", openMenu);
+        closeMenu.addEventListener("click", closeMenuFunc);
+        navOverlay.addEventListener("click", closeMenuFunc);
+
+        mobileNavLinks.forEach((link) => {
+          link.addEventListener("click", closeMenuFunc);
+        });
+      }
+
+      // Scroll animations
+      function initScrollAnimations() {
+        const fadeElements = document.querySelectorAll(".fade-in");
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+          }
+        );
+
+        fadeElements.forEach((element) => {
+          observer.observe(element);
+        });
+
+        // Animate progress bars when in view
+        const progressBars = document.querySelectorAll(".progress-bar");
+
+        const progressObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const fill = entry.target.querySelector(".progress-fill");
+                const width = fill.style.width;
+
+                fill.style.width = "0";
+                setTimeout(() => {
+                  fill.style.width = width;
+                }, 100);
+
+                progressObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.5,
+          }
+        );
+
+        progressBars.forEach((bar) => {
+          progressObserver.observe(bar);
+        });
+      }
+
+      // Smooth Scroll
+      function initSmoothScroll() {
+        const scrollLinks = document.querySelectorAll('a[href^="#"]');
+
+        scrollLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            if (targetId === "#") return;
+
+            const targetElement = document.querySelector(targetId);
+            const headerOffset = 80;
+            const elementPosition = targetElement.getBoundingClientRect().top;
+            const offsetPosition =
+              elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: "smooth",
+            });
+          });
+        });
+
+        // Scroll to top button
+        const scrollToTopBtn = document.getElementById("scrollToTop");
+
+        scrollToTopBtn.addEventListener("click", () => {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        });
+
+        // Show/hide scroll to top button based on scroll position
+        window.addEventListener("scroll", () => {
+          if (window.pageYOffset > 500) {
+            scrollToTopBtn.classList.add("opacity-100");
+            scrollToTopBtn.classList.remove("opacity-0");
+          } else {
+            scrollToTopBtn.classList.add("opacity-0");
+            scrollToTopBtn.classList.remove("opacity-100");
+          }
+        });
+      }
+
+      // Active navigation based on scroll position
+      function initActiveNav() {
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+          let current = "";
+
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop - 100;
+            const sectionHeight = section.clientHeight;
+
+            if (pageYOffset >= sectionTop) {
+              current = section.getAttribute("id");
+            }
+          });
+
+          navLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === `#${current}`) {
+              link.classList.add("active");
+            }
+          });
+        });
+      }
+
+      // Handle contact form
+      function initContactForm() {
+        const contactForm = document.getElementById("contactForm");
+        const successMessage = document.getElementById("successMessage");
+        const errorMessage = document.getElementById("errorMessage");
+        const formInputs = contactForm.querySelectorAll("input, textarea");
+
+        // Save form data to localStorage while typing
+        formInputs.forEach((input) => {
+          // Load saved data if exists
+          const savedValue = localStorage.getItem(`contact_${input.id}`);
+          if (savedValue) {
+            input.value = savedValue;
+          }
+
+          input.addEventListener("input", () => {
+            localStorage.setItem(`contact_${input.id}`, input.value);
+          });
+        });
+
+        // Form validation and submission
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          let isValid = true;
+
+          // Basic validation
+          formInputs.forEach((input) => {
+            const errorMsg = input.nextElementSibling;
+
+            if (input.value.trim() === "") {
+              input.classList.add("border-red-500");
+              errorMsg.classList.remove("hidden");
+              isValid = false;
+            } else if (input.type === "email" && !validateEmail(input.value)) {
+              input.classList.add("border-red-500");
+              errorMsg.classList.remove("hidden");
+              isValid = false;
+            } else {
+              input.classList.remove("border-red-500");
+              errorMsg.classList.add("hidden");
+            }
+          });
+
+          if (isValid) {
+            // Hide the form and show success message
+            contactForm.classList.add("hidden");
+            successMessage.classList.remove("hidden");
+
+            // Clear localStorage
+            formInputs.forEach((input) => {
+              localStorage.removeItem(`contact_${input.id}`);
+            });
+
+            // This would be replaced by actual API call in production
+            console.log("Form submitted successfully");
+          }
+        });
+
+        function validateEmail(email) {
+          const re =
+            /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+          return re.test(String(email).toLowerCase());
+        }
+      }
+
+      // Fixed Header on Scroll
+      function initFixedHeader() {
+        const header = document.querySelector("header");
+        let lastScrollTop = 0;
+
+        window.addEventListener("scroll", () => {
+          const scrollTop =
+            window.pageYOffset || document.documentElement.scrollTop;
+
+          if (scrollTop > 50) {
+            header.classList.add("shadow-md");
+            header.classList.add("py-2");
+            header.classList.remove("py-4");
+          } else {
+            header.classList.remove("shadow-md");
+            header.classList.add("py-4");
+            header.classList.remove("py-2");
+          }
+
+          lastScrollTop = scrollTop;
+        });
+      }
+
+      // Initialize everything when document is ready
+      document.addEventListener("DOMContentLoaded", () => {
+        initDarkMode();
+        initMobileMenu();
+        initScrollAnimations();
+        initSmoothScroll();
+        initActiveNav();
+        initContactForm();
+        initFixedHeader();
+      });
+    </script>
+  </body>
+</html>
